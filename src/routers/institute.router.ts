@@ -25,12 +25,9 @@ import InstituteService, {
 const P = Paths.Institutes;
 const router = Router();
 
-router.use(authenticate);
-
-// 6.3.1 Listar institutos (cualquier rol autenticado)
+// 6.3.1 Listar institutos (público: lo usa el registro sin sesión)
 router.get(
   P.Get.PATH,
-  authorizeRoles('ADMIN', 'DOCENTE', 'ESTUDIANTE'),
   validate({ query: InstituteListQuerySchema }),
   async (req, res) => {
     const query = res.locals.query as InstituteListQuery;
@@ -38,6 +35,8 @@ router.get(
     sendPage(req, res, page, InstituteMessages.LISTED);
   },
 );
+
+router.use(authenticate);
 
 // 6.3.2 Crear instituto (solo ADMIN)
 router.post(

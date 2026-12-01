@@ -23,12 +23,9 @@ import CareerService, { CareerMessages } from '#src/services/CareerService.ts';
 const P = Paths.Careers;
 const router = Router();
 
-router.use(authenticate);
-
-// 6.4.1 Listar carreras (cualquier rol autenticado)
+// 6.4.1 Listar carreras (público: lo usa el registro sin sesión)
 router.get(
   P.Get.PATH,
-  authorizeRoles('ADMIN', 'DOCENTE', 'ESTUDIANTE'),
   validate({ query: CareerListQuerySchema }),
   async (req, res) => {
     const query = res.locals.query as CareerListQuery;
@@ -36,6 +33,8 @@ router.get(
     sendPage(req, res, page, CareerMessages.LISTED);
   },
 );
+
+router.use(authenticate);
 
 // 6.4.2 Crear carrera (solo ADMIN)
 router.post(
