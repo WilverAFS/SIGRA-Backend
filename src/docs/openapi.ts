@@ -422,7 +422,8 @@ const openApiDocument = {
     '/institutes': {
       get: {
         tags: ['Institutos'],
-        summary: 'Listar institutos (6.3.1)',
+        summary: 'Listar institutos (6.3.1, público)',
+        security: [],
         parameters: [
           { $ref: '#/components/parameters/page' },
           { $ref: '#/components/parameters/limit' },
@@ -460,7 +461,6 @@ const openApiDocument = {
               ],
             }),
           },
-          401: Errors[401],
           422: Errors[422],
         },
       },
@@ -533,7 +533,8 @@ const openApiDocument = {
     '/careers': {
       get: {
         tags: ['Carreras'],
-        summary: 'Listar carreras (6.4.1)',
+        summary: 'Listar carreras (6.4.1, público)',
+        security: [],
         parameters: [
           { $ref: '#/components/parameters/page' },
           { $ref: '#/components/parameters/limit' },
@@ -572,7 +573,6 @@ const openApiDocument = {
               ],
             }),
           },
-          401: Errors[401],
           422: Errors[422],
         },
       },
