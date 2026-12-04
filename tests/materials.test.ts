@@ -5,31 +5,31 @@ import { resolve } from 'node:path';
 import { after, beforeEach, describe, it } from 'node:test';
 import type { Response } from 'supertest';
 
-import { Env } from '#src/common/constants/env.constants.ts';
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import prisma from '#src/common/infra/prisma.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import { MaterialMessages } from '#src/common/constants.ts';
+import { Env } from '#src/common/env.constants.ts';
+import prisma from '#src/common/infra/prisma.infra.ts';
 import { signAccessToken } from '#src/common/utils/jwt.utils.ts';
+import type { MaterialVersionResource } from '#src/entities/material-version.entity.ts';
 import type {
   MaterialDetailResource,
   MaterialResource,
-} from '#src/entities/Material/index.ts';
-import type { MaterialVersionResource } from '#src/entities/MaterialVersion/index.ts';
-import { MaterialMessages } from '#src/services/MaterialService.ts';
+} from '#src/entities/material.entity.ts';
 
-import { agent } from './support/agent.ts';
+import { agent } from './support/agent.support.ts';
 import {
   type BaseData,
   insertUser,
   resetDb,
   useTestDatabase,
-} from './support/db.ts';
+} from './support/db.support.ts';
 import {
   assertError,
   auditLogsFor,
   type OkRes,
   type PageRes,
-} from './support/utils.ts';
+} from './support/utils.support.ts';
 
 const P = Paths.Materials;
 

@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
 
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import { closeRedis } from '#src/common/infra/redis.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import { closeRedis } from '#src/common/infra/redis.infra.ts';
 
-import { agent } from './support/agent.ts';
-import { assertError } from './support/utils.ts';
+import { agent } from './support/agent.support.ts';
+import { assertError } from './support/utils.support.ts';
 
 after(async () => {
   await closeRedis();

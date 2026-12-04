@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import Paths from '#src/common/constants/Paths/index.ts';
+import Paths from '#src/common/constants.ts';
 import type { SuccessEnvelope } from '#src/common/utils/response.utils.ts';
 import HealthService, {
   type HealthResource,
-} from '#src/services/HealthService.ts';
+} from '#src/services/health.service.ts';
 
-import { agent } from './support/agent.ts';
-import type { TypedRes } from './support/utils.ts';
+import { agent } from './support/agent.support.ts';
+import type { TypedRes } from './support/utils.support.ts';
 
 // ========================================================================= //
 //                                   TESTS                                   //

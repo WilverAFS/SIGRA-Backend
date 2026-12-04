@@ -1,6 +1,12 @@
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 
+import {
+  SCRYPT_HASH_PREFIX,
+  SCRYPT_KEY_LENGTH,
+  SCRYPT_SALT_LENGTH,
+} from '#src/common/constants.ts';
+
 // ========================================================================= //
 //                                 CONSTANTS                                 //
 // ========================================================================= //
@@ -10,10 +16,6 @@ const scryptAsync = promisify(scrypt) as (
   salt: Buffer,
   keylen: number,
 ) => Promise<Buffer>;
-
-const KEY_LENGTH = 64;
-const SALT_LENGTH = 16;
-const PREFIX = 'scrypt';
 
 // ========================================================================= //
 //                                 FUNCTIONS                                 //
@@ -25,9 +27,9 @@ const PREFIX = 'scrypt';
  * La contraseña nunca se guarda ni se devuelve en texto plano (contrato 2.1).
  */
 export async function hashPassword(password: string): Promise<string> {
-  const salt = randomBytes(SALT_LENGTH);
-  const hash = await scryptAsync(password, salt, KEY_LENGTH);
-  return `${PREFIX}$${salt.toString('hex')}$${hash.toString('hex')}`;
+  const salt = randomBytes(SCRYPT_SALT_LENGTH);
+  const hash = await scryptAsync(password, salt, SCRYPT_KEY_LENGTH);
+  return `${SCRYPT_HASH_PREFIX}$${salt.toString('hex')}$${hash.toString('hex')}`;
 }
 
 /**
@@ -38,7 +40,7 @@ export async function verifyPassword(
   stored: string,
 ): Promise<boolean> {
   const [prefix, saltHex, hashHex] = stored.split('$');
-  if (prefix !== PREFIX || !saltHex || !hashHex) return false;
+  if (prefix !== SCRYPT_HASH_PREFIX || !saltHex || !hashHex) return false;
   const expected = Buffer.from(hashHex, 'hex');
   const actual = await scryptAsync(
     password,

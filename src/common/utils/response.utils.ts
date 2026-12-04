@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 
-import HttpStatusCodes from '#src/common/constants/HttpStatusCodes.ts';
+import { DefaultMessages, HttpStatusCodes } from '#src/common/constants.ts';
 
 // ========================================================================= //
 //                                   TYPES                                   //
@@ -37,17 +37,6 @@ export interface Page<T> {
   page: number;
   limit: number;
 }
-
-// ========================================================================= //
-//                                 CONSTANTS                                 //
-// ========================================================================= //
-
-export const DefaultMessages = {
-  OK: 'Operación completada correctamente.',
-  CREATED: 'Recurso creado correctamente.',
-  LIST: 'Resultados obtenidos correctamente.',
-  DELETED: 'Recurso eliminado correctamente.',
-} as const;
 
 // ========================================================================= //
 //                                 FUNCTIONS                                 //

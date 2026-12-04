@@ -1,39 +1,39 @@
 import assert from 'node:assert/strict';
 import { after, beforeEach, describe, it } from 'node:test';
 
-import { Env } from '#src/common/constants/env.constants.ts';
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import prisma from '#src/common/infra/prisma.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import { AuditActions } from '#src/common/constants.ts';
+import { Env } from '#src/common/env.constants.ts';
+import prisma from '#src/common/infra/prisma.infra.ts';
 import redis, {
   closeRedis,
   ensureRedisConnected,
-} from '#src/common/infra/redis.ts';
-import { entityFromPath } from '#src/common/middleware/audit-trail.ts';
+} from '#src/common/infra/redis.infra.ts';
+import { entityFromPath } from '#src/common/middleware/audit-trail.middleware.ts';
 import { signAccessToken } from '#src/common/utils/jwt.utils.ts';
 import {
-  AuditActions,
   type AuditEvent,
   type AuditLogResource,
   sanitizeMetadata,
-} from '#src/entities/AuditLog/index.ts';
-import AuditLogRepo from '#src/repos/AuditLogRepo.ts';
-import AuditService from '#src/services/AuditService.ts';
-import HealthService from '#src/services/HealthService.ts';
+} from '#src/entities/audit-log.entity.ts';
+import AuditLogRepo from '#src/repos/audit-log.repo.ts';
+import AuditService from '#src/services/audit.service.ts';
+import HealthService from '#src/services/health.service.ts';
 
-import { agent } from './support/agent.ts';
+import { agent } from './support/agent.support.ts';
 import {
   type BaseData,
   insertUser,
   resetDb,
   useTestDatabase,
-} from './support/db.ts';
+} from './support/db.support.ts';
 import {
   assertError,
   detailFields,
   type OkRes,
   type PageRes,
-} from './support/utils.ts';
+} from './support/utils.support.ts';
 
 // ========================================================================= //
 //                                 CONSTANTS                                 //

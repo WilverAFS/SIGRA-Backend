@@ -1,26 +1,30 @@
 import assert from 'node:assert/strict';
 import { after, beforeEach, describe, it } from 'node:test';
 
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import prisma from '#src/common/infra/prisma.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import { AuthMessages } from '#src/common/constants.ts';
+import prisma from '#src/common/infra/prisma.infra.ts';
 import redis, {
   closeRedis,
   ensureRedisConnected,
-} from '#src/common/infra/redis.ts';
+} from '#src/common/infra/redis.infra.ts';
 import { hashPassword } from '#src/common/utils/password.utils.ts';
-import type { AuthSessionResource } from '#src/entities/Auth/index.ts';
-import type { UserResource } from '#src/entities/User/index.ts';
-import { AuthMessages } from '#src/services/AuthService.ts';
+import type { AuthSessionResource } from '#src/entities/auth.entity.ts';
+import type { UserResource } from '#src/entities/user.entity.ts';
 
-import { agent } from './support/agent.ts';
+import { agent } from './support/agent.support.ts';
 import {
   type BaseData,
   insertUser,
   resetDb,
   useTestDatabase,
-} from './support/db.ts';
-import { assertError, detailFields, type OkRes } from './support/utils.ts';
+} from './support/db.support.ts';
+import {
+  assertError,
+  detailFields,
+  type OkRes,
+} from './support/utils.support.ts';
 
 const P = Paths.Auth;
 

@@ -1,27 +1,27 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import prisma from '#src/common/infra/prisma.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import { AcademicPeriodMessages } from '#src/common/constants.ts';
+import prisma from '#src/common/infra/prisma.infra.ts';
 import { signAccessToken } from '#src/common/utils/jwt.utils.ts';
-import type { AcademicPeriodResource } from '#src/entities/AcademicPeriod/index.ts';
-import { AcademicPeriodMessages } from '#src/services/AcademicPeriodService.ts';
+import type { AcademicPeriodResource } from '#src/entities/academic-period.entity.ts';
 
-import { agent } from './support/agent.ts';
+import { agent } from './support/agent.support.ts';
 import {
   type BaseData,
   insertUser,
   resetDb,
   useTestDatabase,
-} from './support/db.ts';
+} from './support/db.support.ts';
 import {
   assertError,
   auditLogsFor,
   detailFields,
   type OkRes,
   type PageRes,
-} from './support/utils.ts';
+} from './support/utils.support.ts';
 
 const P = Paths.AcademicPeriods;
 

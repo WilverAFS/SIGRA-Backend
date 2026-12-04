@@ -1,28 +1,28 @@
 import assert from 'node:assert/strict';
 import { after, beforeEach, describe, it } from 'node:test';
 
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import prisma from '#src/common/infra/prisma.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import prisma from '#src/common/infra/prisma.infra.ts';
 import redis, {
   closeRedis,
   ensureRedisConnected,
-} from '#src/common/infra/redis.ts';
+} from '#src/common/infra/redis.infra.ts';
 import { signAccessToken } from '#src/common/utils/jwt.utils.ts';
-import type { DashboardSummaryResource } from '#src/entities/Dashboard/index.ts';
+import type { DashboardSummaryResource } from '#src/entities/dashboard.entity.ts';
 import {
   DASHBOARD_CACHE_TTL_SECONDS,
   dashboardCacheKey,
-} from '#src/services/DashboardService.ts';
+} from '#src/services/dashboard.service.ts';
 
-import { agent } from './support/agent.ts';
+import { agent } from './support/agent.support.ts';
 import {
   type BaseData,
   insertUser,
   resetDb,
   useTestDatabase,
-} from './support/db.ts';
-import { assertError, type OkRes } from './support/utils.ts';
+} from './support/db.support.ts';
+import { assertError, type OkRes } from './support/utils.support.ts';
 
 // ========================================================================= //
 //                                 CONSTANTS                                 //
