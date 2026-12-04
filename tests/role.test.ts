@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import redis, { ensureRedisConnected } from '#src/common/infra/redis.ts';
-import type { AuthSessionResource } from '#src/entities/Auth/index.ts';
-import type { RoleResource } from '#src/entities/Role/index.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import redis, { ensureRedisConnected } from '#src/common/infra/redis.infra.ts';
+import type { AuthSessionResource } from '#src/entities/auth.entity.ts';
+import type { RoleResource } from '#src/entities/role.entity.ts';
 
-import { agent } from './support/agent.ts';
-import { type BaseData, resetDb, useTestDatabase } from './support/db.ts';
-import { assertError, type OkRes } from './support/utils.ts';
+import { agent } from './support/agent.support.ts';
+import {
+  type BaseData,
+  resetDb,
+  useTestDatabase,
+} from './support/db.support.ts';
+import { assertError, type OkRes } from './support/utils.support.ts';
 
 const P = Paths.Roles;
 

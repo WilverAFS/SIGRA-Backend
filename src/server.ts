@@ -4,19 +4,17 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import swaggerUi from 'swagger-ui-express';
 
-import { Env, NodeEnvs } from '#src/common/constants/env.constants.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import { auditTrail } from '#src/common/middleware/audit-trail.ts';
+import Paths from '#src/common/constants.ts';
+import { REQUEST_ID_HEADER } from '#src/common/constants.ts';
+import { Env, NodeEnvs } from '#src/common/env.constants.ts';
+import { auditTrail } from '#src/common/middleware/audit-trail.middleware.ts';
 import {
   errorHandler,
   notFoundHandler,
-} from '#src/common/middleware/error-handler.ts';
-import {
-  REQUEST_ID_HEADER,
-  requestId,
-} from '#src/common/middleware/request-id.ts';
-import openApiDocument from '#src/docs/openapi.ts';
-import BaseRouter from '#src/routers/api.router.ts';
+} from '#src/common/middleware/error-handler.middleware.ts';
+import { requestId } from '#src/common/middleware/request-id.middleware.ts';
+import openApiDocument from '#src/docs/openapi.docs.ts';
+import BaseRouter from '#src/routers/api.route.ts';
 
 // ========================================================================= //
 //                                   EXEC                                    //

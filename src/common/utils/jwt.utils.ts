@@ -1,14 +1,17 @@
 import jwt from 'jsonwebtoken';
 import { v4 as uuidv4 } from 'uuid';
 
-import { Env } from '#src/common/constants/env.constants.ts';
-import redis, { ensureRedisConnected } from '#src/common/infra/redis.ts';
-import type { RoleName } from '#src/entities/User/index.ts';
-
-export const ACCESS_TOKEN_EXPIRES_IN = 3600; // 60 minutos en segundos
-const ACCESS_TOKEN_TTL = '60m';
-const REFRESH_TOKEN_TTL = '7d';
-const REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60;
+import {
+  ACCESS_TOKEN_EXPIRES_IN,
+  ACCESS_TOKEN_TTL,
+  REDIS_BLACKLIST_PREFIX,
+  REDIS_REFRESH_TOKEN_PREFIX,
+  REFRESH_TOKEN_TTL,
+  REFRESH_TTL_SECONDS,
+  type RoleName,
+} from '#src/common/constants.ts';
+import { Env } from '#src/common/env.constants.ts';
+import redis, { ensureRedisConnected } from '#src/common/infra/redis.infra.ts';
 
 export interface AccessTokenPayload {
   sub: number;
@@ -38,7 +41,7 @@ export async function signAndStoreRefreshToken(
   const token = jwt.sign(payload, Env.JWT_REFRESH_SECRET, {
     expiresIn: REFRESH_TOKEN_TTL,
   });
-  await redis.set(`refresh:${jti}`, String(userId), {
+  await redis.set(`${REDIS_REFRESH_TOKEN_PREFIX}${jti}`, String(userId), {
     EX: REFRESH_TTL_SECONDS,
   });
   return token;
@@ -60,13 +63,13 @@ export async function isRefreshTokenValid(
   userId: number,
 ): Promise<boolean> {
   await ensureRedisConnected();
-  const stored = await redis.get(`refresh:${jti}`);
+  const stored = await redis.get(`${REDIS_REFRESH_TOKEN_PREFIX}${jti}`);
   return stored === String(userId);
 }
 
 export async function revokeRefreshToken(jti: string): Promise<void> {
   await ensureRedisConnected();
-  await redis.del(`refresh:${jti}`);
+  await redis.del(`${REDIS_REFRESH_TOKEN_PREFIX}${jti}`);
 }
 
 export async function blacklistAccessToken(
@@ -76,11 +79,11 @@ export async function blacklistAccessToken(
   await ensureRedisConnected();
   const now = Math.floor(Date.now() / 1000);
   const ttl = exp ? Math.max(exp - now, 1) : ACCESS_TOKEN_EXPIRES_IN;
-  await redis.set(`blacklist:${jti}`, '1', { EX: ttl });
+  await redis.set(`${REDIS_BLACKLIST_PREFIX}${jti}`, '1', { EX: ttl });
 }
 
 export async function isAccessTokenBlacklisted(jti: string): Promise<boolean> {
   await ensureRedisConnected();
-  const exists = await redis.exists(`blacklist:${jti}`);
+  const exists = await redis.exists(`${REDIS_BLACKLIST_PREFIX}${jti}`);
   return exists === 1;
 }

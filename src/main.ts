@@ -1,8 +1,8 @@
 import logger from 'jet-logger';
 
-import { Env } from './common/constants/env.constants.ts';
+import { Env } from './common/env.constants.ts';
 import server from './server.ts';
-import AuditService from './services/AuditService.ts';
+import AuditService from './services/audit.service.ts';
 
 // ========================================================================= //
 //                                 CONSTANTS                                 //

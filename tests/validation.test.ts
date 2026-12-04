@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { Messages } from '#src/common/constants.ts';
 import {
   check,
   email,
-  Messages,
   password,
   personName,
-} from '#src/common/validation/rules.ts';
-import { CreateUserSchema } from '#src/entities/User/index.ts';
+} from '#src/common/validation/rules.validation.ts';
+import { CreateUserSchema } from '#src/entities/user.entity.ts';
 
 // ========================================================================= //
 //                                   TESTS                                   //

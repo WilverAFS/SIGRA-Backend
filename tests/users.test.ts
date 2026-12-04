@@ -1,27 +1,28 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
-import { ErrorCodes } from '#src/common/constants/ErrorCodes.ts';
-import Paths from '#src/common/constants/Paths/index.ts';
-import prisma from '#src/common/infra/prisma.ts';
+import { ErrorCodes } from '#src/common/constants.ts';
+import Paths from '#src/common/constants.ts';
+import { UserMessages } from '#src/common/constants.ts';
+import prisma from '#src/common/infra/prisma.infra.ts';
 import { signAccessToken } from '#src/common/utils/jwt.utils.ts';
 import { verifyPassword } from '#src/common/utils/password.utils.ts';
-import type { UserResource } from '#src/entities/User/index.ts';
-import UserService, { UserMessages } from '#src/services/UserService.ts';
+import type { UserResource } from '#src/entities/user.entity.ts';
+import UserService from '#src/services/user.service.ts';
 
-import { agent as rawAgent } from './support/agent.ts';
+import { agent as rawAgent } from './support/agent.support.ts';
 import {
   type BaseData,
   insertUser,
   resetDb,
   useTestDatabase,
-} from './support/db.ts';
+} from './support/db.support.ts';
 import {
   assertError,
   detailFields,
   type OkRes,
   type PageRes,
-} from './support/utils.ts';
+} from './support/utils.support.ts';
 
 // ========================================================================= //
 //                                 CONSTANTS                                 //
